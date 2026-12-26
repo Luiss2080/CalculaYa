@@ -22,7 +22,17 @@ encadenadas (sin paréntesis ni precedencia) y no guarda historial.
 
 ## 🎬 Vista rápida
 
-No hay capturas: la app no se pudo ejecutar aquí (no hay emulador). Flujo de uso, tal como lo implementa `MainActivity`:
+Capturas en un emulador con Android 17 (API 37).
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/inicio.jpg" width="250" alt="Pantalla inicial" /><br/><sub>Pantalla inicial</sub></td>
+    <td align="center"><img src="docs/screenshots/suma.jpg" width="250" alt="0.1 + 0.2 = 0.3, sin error de redondeo" /><br/><sub>0.1 + 0.2 = 0.3, sin error de redondeo</sub></td>
+    <td align="center"><img src="docs/screenshots/division-cero.jpg" width="250" alt="División por cero" /><br/><sub>División por cero</sub></td>
+  </tr>
+</table>
+
+Flujo de uso, tal como lo implementa `MainActivity`:
 
 ```text
 Valor 1: 0.1        Valor 2: 0.2
@@ -90,7 +100,7 @@ cd CalculaYa
 ./gradlew :app:assembleDebug      # APK en app/build/outputs/apk/debug/
 ```
 
-No pude ejecutar el build en este entorno; los comandos son los que usa el workflow de CI.
+La compilación y las 15 pruebas se ejecutaron en local para este README, con JDK 21.
 
 ## 🧪 Pruebas
 
