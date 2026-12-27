@@ -16,7 +16,7 @@ export function tecladoBasico(separador: 'coma' | 'punto'): Tecla[][] {
     [{ texto: '0', valor: '0' }, { texto: dec, valor: dec, etiqueta: 'Coma decimal' }, { texto: '%', valor: '%', tipo: 'op', etiqueta: 'Por ciento' }, { texto: '+', valor: '+', tipo: 'op', etiqueta: 'Sumar' }],
     [
       { texto: 'Ans', valor: 'Ans', tipo: 'fn', etiqueta: 'Resultado anterior' },
-      { texto: '=', accion: 'igual', tipo: 'igual', icono: 'checkmark', etiqueta: 'Calcular', doble: true },
+      { texto: '=', accion: 'igual', tipo: 'igual', etiqueta: 'Igual, calcular', doble: true },
     ],
   ];
 }
