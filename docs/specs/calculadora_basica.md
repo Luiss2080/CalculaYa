@@ -52,3 +52,23 @@ Especificación inicial de la funcionalidad core de CalculaYa: una calculadora p
 1. Diseñar y ejecutar las pruebas en base a estas historias en la capa del Modelo (Skill: `sdd-test-design`). *(Nota: Ya existen 15 tests, validar su alineación con esta especificación).*
 2. Implementar los requerimientos matemáticos exactos en `Operaciones.java` (Skill: `sdd-implement`).
 3. Validar UI manual o con tests unitarios del presentador para verificar rotación y limpieza de campos (Skill: `sdd-validate`).
+
+## 7. Estado en la versión 2.0 (React Native)
+
+La especificación sigue vigente para la **calculadora exacta de dos valores** (`app/exacta.tsx`); el motor está en
+`src/calc/operaciones.ts` y `src/calc/decimal.ts` (decimal.js en lugar de `BigDecimal`, mismas reglas).
+
+- [x] Escenario suma exacta `0.1 + 0.2 = 0.3` — prueba en `src/calc/__tests__/operaciones.test.ts`.
+- [x] Escenario división por cero muestra `Error` — prueba en `operaciones.test.ts`.
+- [x] Escenario Limpiar vacía ambos campos y el resultado — botón «Limpiar» en `app/exacta.tsx`.
+- [x] Escenario campos incompletos — aviso «Por favor, ingresa ambos valores» (en tú, como el resto de la app).
+- [x] RF1 seis operaciones `+ − × ÷ % ^` — `OPERACIONES` en `operaciones.ts`.
+- [x] RF2 motor decimal exacto — decimal.js con 34 dígitos (equivale a `DECIMAL128`).
+- [x] RF3 sin ceros sobrantes — `formatear` en `decimal.ts`.
+- [x] RF4 notación científica fuera del exponente −7..15 — `formatear`, con pruebas.
+- [x] RF5 potencia exacta para |n| ≤ 999 y respaldo de coma flotante; `0^-1` da `Error` — `potencia`, con pruebas.
+- [x] RNF1 interfaz vertical responsiva — NativeWind, celular y tablet.
+- [x] RNF2 los valores y el resultado se mantienen al girar — el estado de React no se pierde al rotar.
+
+Las exclusiones de la sección 5 se levantaron en la 2.0: hay historial (`app/historial.tsx`) y expresiones con
+jerarquía y paréntesis (`app/basica.tsx`, `src/calc/expresion.ts`).
