@@ -141,3 +141,24 @@ export function leerFechaTexto(texto: string): string | null {
 
 /** «2026-12-26» → «26/12/2026», para escribir en un campo. */
 export const fechaParaCampo = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
+
+/** Próximo aniversario de una fecha (cumpleaños o ingreso) a partir de «hoy»; null si es 29 de febrero y el año no es bisiesto. */
+export function proximoAniversario(desde: string, hoy: string): string | null {
+  for (const ano of [Number(hoy.slice(0, 4)), Number(hoy.slice(0, 4)) + 1]) {
+    const f = `${ano}${desde.slice(4, 10)}`;
+    if (f > hoy && leerFechaTexto(f)) return f;
+  }
+  return null;
+}
+
+/** Suma días hábiles (lunes a viernes, y sin feriados si se pide) a una fecha; acepta negativos. */
+export function sumarHabiles(desde: string, dias: number, sinFeriados = true): string {
+  let fin = desde;
+  let contados = 0;
+  const paso = dias >= 0 ? 1 : -1;
+  while (contados < Math.abs(dias)) {
+    fin = sumarDias(fin, paso);
+    if (diasHabiles(fin, sumarDias(fin, 1), sinFeriados) === 1) contados++;
+  }
+  return fin;
+}

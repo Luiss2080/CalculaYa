@@ -1,5 +1,5 @@
 import { conMiles } from '../decimal';
-import { diasEntre, diasHabiles, fechaParaCampo, feriadosBolivia, hoyISO, leerFechaTexto, pascua, sumarDias, tiempoEntre } from '../fechas';
+import { diasEntre, diasHabiles, fechaParaCampo, feriadosBolivia, hoyISO, leerFechaTexto, pascua, proximoAniversario, sumarDias, sumarHabiles, tiempoEntre } from '../fechas';
 import { aguinaldo, diasVacacion, finiquito } from '../laboral';
 import { convertirUnidad } from '../unidades';
 
@@ -72,5 +72,17 @@ describe('fechas escritas', () => {
     expect(leerFechaTexto('31/02/2026')).toBeNull();
     expect(leerFechaTexto('hoy')).toBeNull();
     expect(fechaParaCampo('2026-12-26')).toBe('26/12/2026');
+  });
+});
+
+describe('aniversarios y días hábiles', () => {
+  it('próximo aniversario', () => {
+    expect(proximoAniversario('1990-03-15', '2026-12-26')).toBe('2027-03-15');
+    expect(proximoAniversario('1990-12-30', '2026-12-26')).toBe('2026-12-30');
+  });
+  it('sumar días hábiles salta fines de semana y feriados', () => {
+    expect(sumarHabiles('2026-12-24', 1)).toBe('2026-12-28');
+    expect(sumarHabiles('2026-12-24', 1, false)).toBe('2026-12-25');
+    expect(sumarHabiles('2026-12-28', -1)).toBe('2026-12-24');
   });
 });
