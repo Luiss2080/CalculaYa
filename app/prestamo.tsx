@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Image, View } from 'react-native';
 
 import { CampoNum } from '../src/components/calc/CampoNum';
 import { calcular } from '../src/components/calc/calcular';
@@ -15,6 +15,7 @@ import { htmlPrestamo } from '../src/lib/documentos';
 import { ahoraLocal } from '../src/lib/format';
 import { colores } from '../src/theme';
 import { useDiseno } from '../src/ui/diseno';
+import { imagenes } from '../src/ui/imagenes';
 import { useNumeros } from '../src/ui/numeros';
 import { usePaleta } from '../src/ui/paleta';
 
@@ -113,7 +114,12 @@ export default function Prestamo() {
             {posible ? <Text className="font-extra text-[22px] text-acento">Hasta {n.bs(posible)}</Text> : <Text className="text-[13.5px] text-gris">Escribe una cuota para verlo.</Text>}
           </Hoja>
         </View>
-      ) : null}
+      ) : (
+        <Hoja className="items-center gap-s">
+          <Image source={imagenes.ilustraciones.prestamo} style={{ width: '100%', height: 150 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+          <Text className="text-center text-[13.5px] text-gris">Completa el monto, la tasa y el plazo para ver tu cuota, cuánto pagas de intereses y la tabla de pagos en PDF.</Text>
+        </Hoja>
+      )}
 
       {plan ? <TablaPagos filas={plan.filas} subtitulo={`${plan.filas.length} cuotas ${fr.texto.toLowerCase()}es`} /> : null}
     </PantallaCalc>
