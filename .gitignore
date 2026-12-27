@@ -1,33 +1,22 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
-
-# Salidas de compilación y artefactos
-build/
+node_modules/
+.expo/
+dist/
+web-build/
+android/
+ios/
+apk/
 *.apk
 *.aab
-*.class
 *.log
+.env
+.env*
+!.env.example
+.DS_Store
+expo-env.d.ts
 
-# IDE (Android Studio / IntelliJ): configuración por usuario, no se versiona
-.idea/
+# Versión Java en legacy/
+legacy/**/build/
+legacy/.gradle/
+legacy/local.properties
+legacy/.idea/
 *.iml
-.vscode/
-.classpath
-.project
-.settings/
-
-# Sistema operativo
-Thumbs.db
