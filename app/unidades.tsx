@@ -12,6 +12,10 @@ import { CATEGORIAS, categoria, convertirUnidad } from '../src/calc/unidades';
 import { useNumeros } from '../src/ui/numeros';
 import { usePaleta } from '../src/ui/paleta';
 
+type Icono = keyof typeof Ionicons.glyphMap;
+/** El módulo de cálculo no depende de la UI: el nombre del ícono se valida aquí. */
+const icono = (nombre: string): Icono => (nombre in Ionicons.glyphMap ? (nombre as Icono) : 'calculator-outline');
+
 /** Conversor de unidades: largo, peso (con arroba y quintal), volumen, superficie, velocidad, tiempo, datos y temperatura. */
 export default function Unidades() {
   const n = useNumeros();
@@ -33,7 +37,7 @@ export default function Unidades() {
   return (
     <PantallaCalc clave="unidades">
       <Hoja className="gap-l">
-        <Chips<string> etiqueta="Tipo de medida" valor={cat.clave} onCambiar={elegirCategoria} opciones={CATEGORIAS.map((c) => ({ valor: c.clave, texto: c.nombre, icono: c.icono as never }))} deslizable />
+        <Chips<string> etiqueta="Tipo de medida" valor={cat.clave} onCambiar={elegirCategoria} opciones={CATEGORIAS.map((c) => ({ valor: c.clave, texto: c.nombre, icono: icono(c.icono) }))} deslizable />
         <CampoNum etiqueta={`Cantidad en ${de.nombre.toLowerCase()}`} icono="create-outline" placeholder="Ej.: 1" sufijo={de.simbolo} value={d.valor} onChangeText={(t) => cambiar('valor', t)} />
         <Chips<string> etiqueta="De" valor={de.clave} onCambiar={(v) => cambiar('de', v)} opciones={opciones} deslizable />
         <View className="flex-row items-center gap-m">
