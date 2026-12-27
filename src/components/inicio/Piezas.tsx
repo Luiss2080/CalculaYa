@@ -41,7 +41,7 @@ export function FavoritosInicio({ claves }: { claves: ClaveCalc[] }) {
 export function TasasInicio({ tasas, hoy, diasVieja }: { tasas: Tasa[]; hoy: string; diasVieja: number }) {
   const n = useNumeros();
   const pal = usePaleta();
-  const principales = tasas.slice(0, 3);
+  const principales = tasas.filter((t) => t.codigo !== 'BOB').slice(0, 3);
   return (
     <Hoja className="gap-m">
       <TituloSeccion titulo="Tus tipos de cambio" subtitulo="Los editas tú según tu casa de cambio" accion="Editar" onAccion={() => router.push('/tasas')} />
