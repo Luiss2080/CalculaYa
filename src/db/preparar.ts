@@ -10,11 +10,12 @@ import { ponerFavoritos } from './favoritos';
 import { guardarRegistro } from './historial';
 import { migrarBaseDeDatos, migrarCuentas } from './index';
 import { sembrarTasas } from './tasas';
+import { MODO_DEMO } from '../modoDemo';
 
-/** Prepara la base de cuentas al abrir la app: migra y, en desarrollo, crea las cuentas de demostración. */
+/** Prepara la base de cuentas al abrir la app: migra y, en modo demostración, crea las cuentas de demostración. */
 export async function prepararCuentas(db: SQLiteDatabase): Promise<void> {
   await migrarCuentas(db);
-  if (__DEV__) {
+  if (MODO_DEMO) {
     for (const c of CUENTAS_DEMO) {
       if (!(await buscarUsuario(db, c.usuario))) await crearUsuario(db, c);
     }
