@@ -11,7 +11,7 @@
 CalculaYa empezó como una calculadora Android en Java de dos operandos con `BigDecimal`. La versión 2.0 la
 rehace en **React Native + Expo + NativeWind** como una suite de calculadoras del día a día: todo el dinero
 se calcula con **decimal.js** (0,1 + 0,2 da 0,3), y cada cálculo se puede guardar con nota en el historial.
-La versión Java sigue en [`legacy/`](legacy/).
+La versión Java sigue en la rama `master`.
 
 ## Vista rápida
 
@@ -87,7 +87,6 @@ src/db/              SQLite: una base por cuenta y una base de cuentas
 src/lib/             catálogo, avisos, respaldo, PDF, validaciones
 src/ui/              tema, paleta, preferencias, imágenes
 assets/images/       ícono, cabeceras, estados vacíos, bienvenida e ilustraciones
-legacy/              la versión Java original
 ```
 
 La regla de la versión Java se mantiene: el modelo (`src/calc/`) no depende de la interfaz y cada cálculo tiene prueba.
