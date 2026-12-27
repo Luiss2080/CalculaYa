@@ -1,129 +1,116 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" width="96" alt="Logo de CalculaYa" />
+  <img src="assets/images/marca/icon.png" width="96" alt="Logo de CalculaYa" />
   <h1>CalculaYa</h1>
-  <p><b>Calculadora Android de dos operandos con aritmética decimal exacta (BigDecimal).</b></p>
-  <img src="https://img.shields.io/badge/estado-funcional-2ea44f?style=for-the-badge" alt="Estado: funcional" />
-  <img src="https://img.shields.io/badge/Java-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Java Android" />
-  <img src="https://img.shields.io/badge/minSdk-24-blue?style=for-the-badge" alt="minSdk 24" />
-  <img src="https://img.shields.io/badge/tests_unitarios-15-informational?style=for-the-badge" alt="15 tests unitarios" />
+  <p><b>Tus cuentas del día, exactas: 13 calculadoras para Bolivia en una sola app, sin conexión.</b></p>
+  <img src="https://img.shields.io/badge/versión-2.0-14b8a6?style=for-the-badge" alt="Versión 2.0" />
+  <img src="https://img.shields.io/badge/React_Native-Expo_58-0f766e?style=for-the-badge" alt="React Native con Expo" />
+  <img src="https://img.shields.io/badge/estilos-NativeWind-2563eb?style=for-the-badge" alt="NativeWind" />
   <img src="https://github.com/Luiss2080/CalculaYa/actions/workflows/ci.yml/badge.svg" alt="CI" />
-  <p>
-    <a href="#-inicio-rápido">Inicio rápido</a> ·
-    <a href="#-características">Características</a> ·
-    <a href="#-arquitectura">Arquitectura</a> ·
-    <a href="#-pruebas">Pruebas</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
-  </p>
 </div>
 
-CalculaYa es una app Android en Java que recibe **dos operandos** y aplica **una operación a la vez**:
-suma, resta, multiplicación, división, módulo y potencia. **No** es una calculadora de expresiones
-encadenadas (sin paréntesis ni precedencia) y no guarda historial.
+CalculaYa empezó como una calculadora Android en Java de dos operandos con `BigDecimal`. La versión 2.0 la
+rehace en **React Native + Expo + NativeWind** como una suite de calculadoras del día a día: todo el dinero
+se calcula con **decimal.js** (0,1 + 0,2 da 0,3), y cada cálculo se puede guardar con nota en el historial.
+La versión Java sigue en [`legacy/`](legacy/).
 
-## 🎬 Vista rápida
-
-Capturas en un emulador con Android 17 (API 37).
+## Vista rápida
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/inicio.jpg" width="250" alt="Pantalla inicial" /><br/><sub>Pantalla inicial</sub></td>
-    <td align="center"><img src="docs/screenshots/suma.jpg" width="250" alt="0.1 + 0.2 = 0.3, sin error de redondeo" /><br/><sub>0.1 + 0.2 = 0.3, sin error de redondeo</sub></td>
-    <td align="center"><img src="docs/screenshots/division-cero.jpg" width="250" alt="División por cero" /><br/><sub>División por cero</sub></td>
+    <td align="center"><img src="docs/capturas/login-celular.png" width="200" alt="Acceso" /><br/><sub>Acceso con cuentas de prueba</sub></td>
+    <td align="center"><img src="docs/capturas/inicio-celular.png" width="200" alt="Inicio" /><br/><sub>Inicio con favoritas</sub></td>
+    <td align="center"><img src="docs/capturas/basica-celular.png" width="200" alt="Calculadora" /><br/><sub>Calculadora con paréntesis</sub></td>
+    <td align="center"><img src="docs/capturas/prestamo-celular.png" width="200" alt="Préstamo" /><br/><sub>Préstamo con tabla y PDF</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/capturas/historial-celular.png" width="200" alt="Historial" /><br/><sub>Historial con notas</sub></td>
+    <td align="center"><img src="docs/capturas/monedas-celular.png" width="200" alt="Monedas" /><br/><sub>Monedas con tu tipo de cambio</sub></td>
+    <td align="center"><img src="docs/capturas/inicio-celular-oscuro.png" width="200" alt="Modo oscuro" /><br/><sub>Modo oscuro</sub></td>
+    <td align="center"><img src="docs/capturas/estadisticas-celular.png" width="200" alt="Estadísticas" /><br/><sub>Tu uso</sub></td>
   </tr>
 </table>
 
-Flujo de uso, tal como lo implementa `MainActivity`:
+<p align="center"><img src="docs/capturas/inicio-tablet.png" width="520" alt="Inicio en tablet" /><br/><sub>Diseño de tablet</sub></p>
 
-```text
-Valor 1: 0.1        Valor 2: 0.2
-[ + ] [ - ] [ × ] [ ÷ ] [ % ] [ ^ ]      [ Limpiar ]
+Todas las capturas están en [`docs/capturas/`](docs/capturas/).
 
-Pulsar "+"  ->  Resultado: 0.3
-Valor 2: 0  y pulsar "÷"  ->  Resultado: Error
-Campo vacío  ->  aviso "Por favor, ingrese ambos valores"
-```
+## Calculadoras
 
-## ✨ Características
+| Grupo | Calculadora | Qué hace |
+| --- | --- | --- |
+| Calcular | Calculadora | Expresiones con paréntesis, porcentaje de bolsillo (200 + 10 % = 220), Ans y cinta |
+| | Científica | Trigonometría en grados o radianes, logaritmos, raíces, factorial, π y e |
+| | Dos valores exactos | La calculadora de la versión Java: + − × ÷ % ^ con Limpiar |
+| Tu dinero | Porcentajes y descuentos | Cuánto es, qué parte es, variación, descuentos sucesivos, precio antes del aumento |
+| | Préstamo y cuotas | Sistema francés o alemán, frecuencia, tabla de amortización, tasa efectiva, «¿cuánto me prestan?» y PDF |
+| | Ahorro e interés | Interés compuesto año por año, gráfico, depósito para una meta, regla del 72 y PDF |
+| | Propina y dividir cuenta | Propina, personas, redondeo a 50 centavos o a 1 Bs y reparto al centavo |
+| Para tu negocio | IVA e IT | Desglosar o agregar IVA 13 % e IT 3 %, facturar para recibir un neto, crédito fiscal |
+| | Margen y precio de venta | Precio por margen o recargo, análisis de tu precio, precio con factura, punto de equilibrio |
+| Conversores | Monedas | Con los tipos de cambio que tú escribes (sin cotizaciones falsas) y aviso cuando están viejos |
+| | Unidades | Largo, peso (arroba, quintal), volumen, superficie, velocidad, tiempo, datos y temperatura |
+| Trabajo y fechas | Aguinaldo y finiquito | Aguinaldo proporcional, indemnización, desahucio, vacaciones (referencial) |
+| | Días entre fechas | Días corridos y hábiles con feriados de Bolivia, sumar días, edad o antigüedad |
 
-| Característica | Detalle |
-|---|---|
-| Suma, resta, multiplicación | Aritmética decimal exacta con `BigDecimal` (`0.1 + 0.2 = 0.3`). |
-| División | Precisión interna de 34 dígitos (`DECIMAL128`); se muestran 15 cifras significativas. División por cero muestra `Error`. |
-| Módulo | Resto con el signo del dividendo (`-7 % 3 = -1`), exacto con decimales. Módulo por cero muestra `Error`. |
-| Potencia | Exponentes enteros con \|n\| ≤ 999: exactos con `BigDecimal`. Fraccionarios o mayores: `Math.pow` (precisión de `double`). `0^-1`, base negativa con exponente fraccionario y desbordes muestran `Error`. |
-| Formato | Sin ceros sobrantes; notación científica fuera del rango de exponente −7 a 15. |
-| Limpiar | Vacía ambos campos y el resultado. |
-| Rotación | El texto del resultado se guarda en `onSaveInstanceState` (no verificado en un dispositivo real). |
+Además: favoritas en el inicio, buscador, historial con notas, fijados, filtros y deshacer, «volver a calcular»
+con los mismos datos, copiar y compartir, avisos (tasas viejas, feriados, aguinaldo, respaldo), estadísticas de uso,
+respaldo y restauración en archivo, preferencias (tema Claro/Oscuro/Sistema, tamaño de texto, separador decimal,
+grados o radianes), ayuda con preguntas frecuentes, reclamos, términos y bienvenida de 3 pasos.
 
-## 🏗️ Arquitectura
-
-```mermaid
-flowchart LR
-    UI["MainActivity (vista)"] -->|"BigDecimal x2"| OP["Operaciones (modelo)"]
-    OP -->|"BigDecimal o ArithmeticException"| UI
-    UI -->|"resultado"| FMT["FormateadorResultado"]
-    FMT -->|"texto"| UI
-```
-
-`Operaciones` y `FormateadorResultado` no dependen de Android, por eso se prueban con JUnit en la JVM.
-
-<details>
-<summary>Estructura de carpetas</summary>
-
-```text
-app/src/main/java/com/example/
-  modelo/Operaciones.java            Motor aritmético (BigDecimal)
-  modelo/FormateadorResultado.java   Resultado -> texto
-  vista/MainActivity.java            Pantalla única
-app/src/test/java/com/example/modelo/OperacionesTest.java   JUnit 4
-app/src/androidTest/                 Solo el ExampleInstrumentedTest de plantilla
-.github/workflows/ci.yml             Pruebas + APK debug
-```
-
-</details>
-
-## 🚀 Inicio rápido
-
-| Requisito | Versión (según la configuración del proyecto) |
-|---|---|
-| Android Gradle Plugin | 8.13.2 |
-| `compileSdk` / `targetSdk` / `minSdk` | 36 / 36 / 24 |
-| JDK | 17 (el que usa el CI); el código compila con nivel Java 11 |
-| Android SDK | Requerido (Android Studio lo instala) |
-
-1. Clona el repositorio (rama por defecto: `master`).
-2. Ábrelo en Android Studio y ejecútalo en un emulador o dispositivo, o compila desde consola:
+## Inicio rápido
 
 ```bash
-git clone https://github.com/Luiss2080/CalculaYa.git
-cd CalculaYa
-./gradlew :app:assembleDebug      # APK en app/build/outputs/apk/debug/
+npm install
+npm run web        # http://localhost:8107
+npx expo start     # Expo Go en el teléfono
 ```
 
-La compilación y las 15 pruebas se ejecutaron en local para este README, con JDK 21.
+Cuentas de prueba (solo en desarrollo, con chips de «Acceso rápido de prueba» en el acceso):
 
-## 🧪 Pruebas
+| Usuario | Contraseña | Perfil |
+| --- | --- | --- |
+| `ana` | `calcula123` | Uso personal, con historial |
+| `mario` | `calcula123` | Comerciante, con historial |
+| `lucia` | `calcula123` | Cuenta vacía |
+
+Detalle en [`docs/CREDENCIALES.md`](docs/CREDENCIALES.md).
+
+APK de Android: `npx expo prebuild -p android` y `./gradlew assembleRelease` dentro de `android/`.
+
+## Arquitectura
+
+```text
+app/                 pantallas (expo-router, rutas protegidas por sesión)
+src/calc/            lógica pura de cálculo con decimal.js (sin React), con pruebas en __tests__/
+src/components/      piezas de UI reutilizables (ui/, calc/, inicio/)
+src/db/              SQLite: una base por cuenta y una base de cuentas
+src/lib/             catálogo, avisos, respaldo, PDF, validaciones
+src/ui/              tema, paleta, preferencias, imágenes
+assets/images/       ícono, cabeceras, estados vacíos, bienvenida e ilustraciones
+legacy/              la versión Java original
+```
+
+La regla de la versión Java se mantiene: el modelo (`src/calc/`) no depende de la interfaz y cada cálculo tiene prueba.
+
+## Pruebas
 
 ```bash
-./gradlew :app:testDebugUnitTest
+npx tsc --noEmit
+npx expo lint
+npx jest
 ```
 
-Hay **15** pruebas JUnit 4 (`OperacionesTest`) sobre la lógica aritmética y el formateo. La interfaz
-(`MainActivity`) no tiene pruebas. El workflow `ci.yml` corre las pruebas y compila el APK debug; su
-última ejecución registrada (en un pull request) terminó en éxito.
+Las pruebas cubren las operaciones de la versión Java, expresiones, científica, porcentajes, IVA e IT,
+préstamos, ahorro, propinas, margen, monedas, unidades, fechas y feriados, aguinaldo y finiquito, los PDF
+y que los datos de demostración coincidan con lo que calcula la app.
 
-## 🚧 Lo que todavía no existe
+## Documentos
 
-- Solo dos operandos por operación: sin paréntesis, precedencia, encadenado ni historial.
-- El teclado del sistema deja escribir `-` o `.` solos: se muestra un aviso de entrada inválida.
-- Resultados con 15 cifras significativas; magnitudes muy grandes o pequeñas usan notación científica.
-- Sin pruebas de interfaz ni instrumentadas reales (solo la plantilla).
-- Textos en español escritos directamente en el código, sin internacionalización.
+- [`docs/ROADMAP.md`](docs/ROADMAP.md): qué tiene la 2.0 y qué viene después.
+- [`docs/AUDITORIA.md`](docs/AUDITORIA.md): cumplimiento de la especificación, la constitución y el roadmap.
+- [`docs/specs/calculadora_basica.md`](docs/specs/calculadora_basica.md) y [`docs/constitution.md`](docs/constitution.md).
+- [`docs/IMAGENES-CODEX.md`](docs/IMAGENES-CODEX.md): origen y prompts de cada imagen.
 
-## 📄 Licencia
+## Licencia
 
 Sin licencia definida: todos los derechos reservados por defecto.
-
-<div align="center">
-  <sub>Hecho por Luiss2080 · Calculadora BigDecimal para Android</sub>
-</div>
