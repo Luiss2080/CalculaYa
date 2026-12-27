@@ -1,5 +1,5 @@
 import { conMiles } from '../decimal';
-import { diasEntre, diasHabiles, feriadosBolivia, hoyISO, pascua, sumarDias, tiempoEntre } from '../fechas';
+import { diasEntre, diasHabiles, fechaParaCampo, feriadosBolivia, hoyISO, leerFechaTexto, pascua, sumarDias, tiempoEntre } from '../fechas';
 import { aguinaldo, diasVacacion, finiquito } from '../laboral';
 import { convertirUnidad } from '../unidades';
 
@@ -62,5 +62,15 @@ describe('unidades y formato', () => {
     expect(conMiles(1234567.891)).toBe('1.234.567,89');
     expect(conMiles(1234567.891, 2, 'punto')).toBe('1,234,567.89');
     expect(conMiles(-5)).toBe('-5,00');
+  });
+});
+
+describe('fechas escritas', () => {
+  it('lee DD/MM/AAAA y AAAA-MM-DD', () => {
+    expect(leerFechaTexto('5/3/2020')).toBe('2020-03-05');
+    expect(leerFechaTexto('2026-12-26')).toBe('2026-12-26');
+    expect(leerFechaTexto('31/02/2026')).toBeNull();
+    expect(leerFechaTexto('hoy')).toBeNull();
+    expect(fechaParaCampo('2026-12-26')).toBe('26/12/2026');
   });
 });

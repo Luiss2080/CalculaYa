@@ -122,3 +122,22 @@ export function fechaCorta(iso: string): string {
   return `${f.getUTCDate()} ${MESES[f.getUTCMonth()]} ${f.getUTCFullYear()}`;
 }
 export const diaSemana = (iso: string) => DIAS[leerFecha(iso).getUTCDay()];
+
+/** Lee una fecha escrita como «DD/MM/AAAA» (o «D-M-AAAA», o «AAAA-MM-DD»); null si no es válida. */
+export function leerFechaTexto(texto: string): string | null {
+  const t = texto.trim();
+  let iso: string | null = null;
+  const dma = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(t);
+  if (dma) iso = `${dma[3]}-${dos(Number(dma[2]))}-${dos(Number(dma[1]))}`;
+  else if (/^\d{4}-\d{2}-\d{2}$/.test(t)) iso = t;
+  if (!iso) return null;
+  try {
+    leerFecha(iso);
+    return iso;
+  } catch {
+    return null;
+  }
+}
+
+/** «2026-12-26» → «26/12/2026», para escribir en un campo. */
+export const fechaParaCampo = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
