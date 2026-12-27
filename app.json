@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "CalculaYa",
+    "slug": "calculaya",
+    "description": "Suite de calculadoras exactas para el día a día en Bolivia: expresiones, científica, préstamos, IVA e IT, monedas con tu tipo de cambio, unidades, aguinaldo y más, sin conexión.",
+    "scheme": "calculaya",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "icon": "./assets/images/marca/icon.png",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.luiss2080.calculaya"
+    },
+    "android": {
+      "package": "com.luiss2080.calculaya",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#0F766E"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/marca/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#0D9488"
+        }
+      ],
+      "expo-font",
+      "expo-sqlite"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/images/marca/favicon.png",
+      "name": "CalculaYa",
+      "themeColor": "#0F766E",
+      "backgroundColor": "#F1F5F9"
+    }
+  }
+}
