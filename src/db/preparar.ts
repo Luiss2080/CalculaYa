@@ -42,6 +42,11 @@ export async function prepararEspacio(db: SQLiteDatabase, espacio: string, rol: 
       const id = await guardarRegistro(db, r, haceDias(dias, hora));
       if (r.fijado) await db.runAsync('UPDATE historial SET fijado = 1 WHERE id = ?', id);
     }
+    // En la demostración el dólar está al día y el euro lleva días sin tocar (para ver el aviso).
+    if (HISTORIAL_DEMO[espacio]) {
+      await db.runAsync('UPDATE tasas SET actualizado = ? WHERE codigo = ?', haceDias(1, '09:00'), 'USD');
+      await db.runAsync('UPDATE tasas SET actualizado = ? WHERE codigo = ?', haceDias(20, '09:00'), 'EUR');
+    }
     await guardarAjuste(db, 'iniciado', ahoraLocal());
   });
 }
