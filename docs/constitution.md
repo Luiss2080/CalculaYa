@@ -26,3 +26,14 @@ La aplicación debe adherirse a una separación de responsabilidades clara y min
 ## 5. Pruebas y Calidad (SDD)
 - Toda nueva característica aritmética *debe* tener una prueba unitaria (JUnit 4) que la valide antes de ser conectada a la interfaz de usuario.
 - El repositorio está regido por la metodología **Spec-Driven Development (SDD)**. No se añade ni modifica código sin antes haber documentado y congelado el comportamiento esperado en un archivo de especificación (`docs/specs/*.md`).
+
+## 6. Estado en la versión 2.0 (React Native)
+
+La app pasó a React Native + Expo (la versión Java está en `legacy/`). Las reglas se mantienen con su equivalente:
+
+- [x] **Precisión estricta** — toda la aritmética usa decimal.js (`src/calc/decimal.ts`), nunca `number` para dinero.
+- [x] **Contexto matemático** — 34 dígitos internos (como `DECIMAL128`) y 15 cifras significativas al mostrar.
+- [x] **Errores matemáticos** — división o módulo por cero y desbordes se traducen a `Error` (`ErrorCalculo`).
+- [x] **Regla de oro del modelo** — `src/calc/` no importa nada de React ni de la UI; se prueba en Jest sin teléfono.
+- [x] **Pruebas** — cada cálculo tiene su prueba en `src/calc/__tests__/` (Jest en lugar de JUnit 4).
+- [x] **SDD** — la especificación `docs/specs/calculadora_basica.md` se actualizó con el estado de cada requisito.
