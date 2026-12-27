@@ -60,8 +60,8 @@ export const calculadora = (clave: string): Calculadora | undefined => CALCULADO
 
 /** Favoritos con los que empieza cada perfil. */
 export const FAVORITOS_INICIALES: Record<Rol, ClaveCalc[]> = {
-  personal: ['basica', 'porcentajes', 'monedas', 'prestamo'],
-  comercio: ['basica', 'margen', 'impuestos', 'porcentajes'],
+  personal: ['basica', 'porcentajes', 'monedas', 'prestamo', 'propinas', 'fechas'],
+  comercio: ['basica', 'margen', 'impuestos', 'porcentajes', 'unidades', 'prestamo'],
 };
 
 const sinTildes = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
