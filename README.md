@@ -14,10 +14,11 @@
 <div align="center">
   <p>
     <a href="#-vista-rápida">Vista rápida</a> ·
-    <a href="#-calculadoras">Calculadoras</a> ·
+    <a href="#-características">Características</a> ·
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-arquitectura">Arquitectura</a> ·
     <a href="#-pruebas">Pruebas</a> ·
+    <a href="#-seguridad">Seguridad</a> ·
     <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
   </p>
 </div>
@@ -56,7 +57,23 @@ Acceso (cuenta local) → Inicio (favoritas, tipos de cambio, feriado, últimos 
    → Historial (fijar, filtrar, deshacer, volver a calcular) → Tu uso · Respaldo · Preferencias
 ```
 
-## 🧮 Calculadoras
+## ✨ Características
+
+| Característica | Detalle |
+| --- | --- |
+| 13 calculadoras | Agrupadas en Calcular, Tu dinero, Para tu negocio, Conversores y Trabajo y fechas |
+| Dinero exacto | `decimal.js` en `src/calc/`: 0,1 + 0,2 da 0,3 |
+| Pensada para Bolivia | Bs, IVA 13 %, IT 3 %, feriados y aguinaldo |
+| Sin conexión | SQLite en el teléfono, una base por cuenta |
+| Historial | Notas, fijados, filtros, deshacer y «volver a calcular» |
+| Salidas | Copiar, compartir y PDF (préstamo, ahorro) |
+| Preferencias | Tema claro/oscuro/sistema, tamaño de texto, separador decimal, grados o radianes |
+| Respaldo | Exportar y restaurar en archivo |
+
+<details>
+<summary>Las 13 calculadoras</summary>
+
+
 
 | Grupo | Calculadora | Qué hace |
 | --- | --- | --- |
@@ -73,6 +90,8 @@ Acceso (cuenta local) → Inicio (favoritas, tipos de cambio, feriado, últimos 
 | | Unidades | Largo, peso (arroba, quintal), volumen, superficie, velocidad, tiempo, datos y temperatura |
 | Trabajo y fechas | Aguinaldo y finiquito | Aguinaldo proporcional, indemnización, desahucio, vacaciones (referencial) |
 | | Días entre fechas | Días corridos y hábiles con feriados de Bolivia, sumar días, edad o antigüedad |
+
+</details>
 
 Además: favoritas en el inicio, buscador, historial con notas, fijados, filtros y deshacer, «volver a calcular»
 con los mismos datos, copiar y compartir, avisos (tasas viejas, feriados, aguinaldo, respaldo), estadísticas de uso,
@@ -99,7 +118,30 @@ Detalle en [`docs/CREDENCIALES.md`](docs/CREDENCIALES.md).
 
 APK de Android: `npx expo prebuild -p android` y `./gradlew assembleRelease` dentro de `android/`.
 
-## 🧱 Arquitectura
+## 🏗️ Arquitectura
+
+```mermaid
+flowchart LR
+  UI["app/ pantallas (expo-router)"] --> C["src/components"]
+  UI --> CALC["src/calc (decimal.js, sin React)"]
+  UI --> DB["src/db (SQLite por cuenta)"]
+  UI --> LIB["src/lib (catálogo, avisos, respaldo, PDF)"]
+  CALC --> T["src/calc/__tests__ (Jest)"]
+```
+
+La regla de la versión Java se mantiene: el modelo (`src/calc/`) no depende de la interfaz y cada cálculo tiene prueba.
+
+<details>
+<summary>Módulos principales</summary>
+
+- `src/calc/`: un archivo por calculadora (préstamo, ahorro, impuestos, margen, laboral, fechas, unidades, monedas…).
+- `src/db/`: cuentas, historial, favoritos, tasas, avisos, reclamos y ajustes.
+- `src/lib/`: catálogo, respaldo, documentos PDF, validaciones, intentos de acceso y datos de demostración.
+
+</details>
+
+<details>
+<summary>Estructura de carpetas</summary>
 
 ```text
 app/                 pantallas (expo-router, rutas protegidas por sesión)
@@ -111,9 +153,9 @@ src/ui/              tema, paleta, preferencias, imágenes
 assets/images/       ícono, cabeceras, estados vacíos, bienvenida e ilustraciones
 ```
 
-La regla de la versión Java se mantiene: el modelo (`src/calc/`) no depende de la interfaz y cada cálculo tiene prueba.
+</details>
 
-## ✅ Pruebas
+## 🧪 Pruebas
 
 ```bash
 npm run typecheck   # tsc --noEmit
@@ -127,12 +169,26 @@ Las pruebas cubren las operaciones de la versión Java, expresiones, científica
 préstamos, ahorro, propinas, margen, monedas, unidades, fechas y feriados, aguinaldo y finiquito, los PDF
 y que los datos de demostración coincidan con lo que calcula la app.
 
-## Documentos
+## 📚 Documentos
 
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): qué tiene la 2.0 y qué viene después.
 - [`docs/AUDITORIA.md`](docs/AUDITORIA.md): cumplimiento de la especificación, la constitución y el roadmap.
 - [`docs/specs/calculadora_basica.md`](docs/specs/calculadora_basica.md) y [`docs/constitution.md`](docs/constitution.md).
 - [`docs/IMAGENES-CODEX.md`](docs/IMAGENES-CODEX.md): origen y prompts de cada imagen.
+
+## 🔒 Seguridad
+
+- Las contraseñas de las cuentas locales se guardan con hash (`src/lib/hash.ts`), nunca en claro.
+- Tras 5 fallos seguidos al iniciar sesión hay una espera de 30 s (`src/lib/intentos.ts`).
+- Las cuentas de prueba y los datos demo solo existen en desarrollo o con `EXPO_PUBLIC_DEMO=1`.
+- `.env` está ignorado por git; los datos viven en el teléfono, sin servidor propio.
+
+<details>
+<summary>Variables de entorno</summary>
+
+- `EXPO_PUBLIC_DEMO`: activa cuentas y datos de demostración en una exportación web.
+
+</details>
 
 ## 🚧 Lo que todavía no existe
 
