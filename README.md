@@ -5,36 +5,58 @@
   <img src="https://img.shields.io/badge/versión-2.0-14b8a6?style=for-the-badge" alt="Versión 2.0" />
   <img src="https://img.shields.io/badge/React_Native-Expo_58-0f766e?style=for-the-badge" alt="React Native con Expo" />
   <img src="https://img.shields.io/badge/estilos-NativeWind-2563eb?style=for-the-badge" alt="NativeWind" />
+  <img src="https://img.shields.io/badge/tests-45%20pasan-339933?style=for-the-badge" alt="45 pruebas con Jest, todas en verde" />
+  <img src="https://img.shields.io/badge/licencia-MIT%20(package.json)-yellow?style=for-the-badge" alt="Licencia MIT declarada en package.json" />
+  <img src="https://img.shields.io/github/last-commit/Luiss2080/CalculaYa?style=for-the-badge" alt="Último commit" />
   <img src="https://github.com/Luiss2080/CalculaYa/actions/workflows/ci.yml/badge.svg" alt="CI" />
 </div>
 
-CalculaYa empezó como una calculadora Android en Java de dos operandos con `BigDecimal`. La versión 2.0 la
-rehace en **React Native + Expo + NativeWind** como una suite de calculadoras del día a día: todo el dinero
-se calcula con **decimal.js** (0,1 + 0,2 da 0,3), y cada cálculo se puede guardar con nota en el historial.
-La versión Java sigue en la rama `master`.
+<div align="center">
+  <p>
+    <a href="#-vista-rápida">Vista rápida</a> ·
+    <a href="#-calculadoras">Calculadoras</a> ·
+    <a href="#-inicio-rápido">Inicio rápido</a> ·
+    <a href="#-arquitectura">Arquitectura</a> ·
+    <a href="#-pruebas">Pruebas</a> ·
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
+  </p>
+</div>
 
-## Vista rápida
+CalculaYa empezó como una calculadora Android en Java de dos operandos con `BigDecimal`. La versión 2.0 la rehace en **React Native + Expo + NativeWind** como una suite de 13 calculadoras del día a día, pensada para Bolivia (Bs, IVA 13 %, IT 3 %, feriados, aguinaldo): todo el dinero se calcula con **decimal.js** (0,1 + 0,2 da 0,3) y cada cálculo se puede guardar con nota en el historial. Funciona sin conexión: los datos viven en SQLite en el teléfono. **No** es todavía una app publicada en tiendas ni tiene cuentas en la nube (ver [limitaciones](#-lo-que-todavía-no-existe)). La versión Java quedó en el historial de git, antes del commit `f901d39`.
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/capturas/login-celular.png" width="200" alt="Acceso" /><br/><sub>Acceso con cuentas de prueba</sub></td>
-    <td align="center"><img src="docs/capturas/inicio-celular.png" width="200" alt="Inicio" /><br/><sub>Inicio con favoritas</sub></td>
-    <td align="center"><img src="docs/capturas/basica-celular.png" width="200" alt="Calculadora" /><br/><sub>Calculadora con paréntesis</sub></td>
-    <td align="center"><img src="docs/capturas/prestamo-celular.png" width="200" alt="Préstamo" /><br/><sub>Préstamo con tabla y PDF</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/capturas/historial-celular.png" width="200" alt="Historial" /><br/><sub>Historial con notas</sub></td>
-    <td align="center"><img src="docs/capturas/monedas-celular.png" width="200" alt="Monedas" /><br/><sub>Monedas con tu tipo de cambio</sub></td>
-    <td align="center"><img src="docs/capturas/inicio-celular-oscuro.png" width="200" alt="Modo oscuro" /><br/><sub>Modo oscuro</sub></td>
-    <td align="center"><img src="docs/capturas/estadisticas-celular.png" width="200" alt="Estadísticas" /><br/><sub>Tu uso</sub></td>
-  </tr>
-</table>
+## 🎬 Vista rápida
 
-<p align="center"><img src="docs/capturas/inicio-tablet.png" width="520" alt="Inicio en tablet" /><br/><sub>Diseño de tablet</sub></p>
+<p align="center">
+  <img src="docs/capturas/inicio-tablet.png" width="85%" alt="Pantalla de inicio de CalculaYa en tablet con saludo, buscador, botones de calculadora y científica, calculadoras favoritas, tipos de cambio, próximo feriado y últimos cálculos" />
+</p>
 
-Todas las capturas están en [`docs/capturas/`](docs/capturas/).
+<sub>Capturas reales de la versión web de Expo (`npm run web`), tablet 820×1180 y celular 390×844, con la cuenta de prueba Ana.</sub>
 
-## Calculadoras
+| Todas las calculadoras | Préstamo con tabla de pagos |
+|---|---|
+| <img src="docs/capturas/calculadoras-tablet.png" alt="Lista de las 13 calculadoras agrupadas en Calcular, Tu dinero, Para tu negocio, Conversores y Trabajo y fechas, con buscador y favoritas" /> | <img src="docs/capturas/prestamo-tablet.png" alt="Calculadora de préstamo con cuota mensual de Bs 576,15, gráfico de capital e intereses y tabla de pagos" /> |
+| **Historial con notas** | **Acceso con cuentas de prueba** |
+| <img src="docs/capturas/historial-tablet.png" alt="Historial de cálculos agrupado por día con filtros Todos, Fijados y por calculadora" /> | <img src="docs/capturas/login-tablet.png" alt="Pantalla de acceso con usuario, contraseña, acceso rápido de prueba y redes sociales" /> |
+| **Modo oscuro** | **Estadísticas de uso** |
+| <img src="docs/capturas/inicio-tablet-oscuro.png" alt="Inicio de CalculaYa en tablet con tema oscuro" /> | <img src="docs/capturas/estadisticas-celular.png" width="300" alt="Pantalla Tu uso con cálculos guardados, gráfico por calculadora y cálculos por día" /> |
+
+**Versión móvil (390×844)**
+
+| Inicio | Préstamo y cuotas | Historial |
+|---|---|---|
+| <img src="docs/capturas/inicio-celular.png" width="260" alt="Inicio en celular con saludo, buscador y favoritas" /> | <img src="docs/capturas/prestamo-celular.png" width="260" alt="Préstamo en celular con monto, tasa, plazo y cuota mensual de Bs 576,15" /> | <img src="docs/capturas/historial-celular.png" width="260" alt="Historial en celular con cálculos de hoy y ayer" /> |
+
+Todas las capturas están en [`docs/capturas/`](docs/capturas/) (también celular oscuro, científica, unidades, ajustes y bienvenida).
+
+Flujo principal:
+
+```text
+Acceso (cuenta local) → Inicio (favoritas, tipos de cambio, feriado, últimos cálculos)
+   → Todas las calculadoras / buscador → calcular → Guardar con nota · Copiar · Compartir · PDF
+   → Historial (fijar, filtrar, deshacer, volver a calcular) → Tu uso · Respaldo · Preferencias
+```
+
+## 🧮 Calculadoras
 
 | Grupo | Calculadora | Qué hace |
 | --- | --- | --- |
@@ -57,7 +79,7 @@ con los mismos datos, copiar y compartir, avisos (tasas viejas, feriados, aguina
 respaldo y restauración en archivo, preferencias (tema Claro/Oscuro/Sistema, tamaño de texto, separador decimal,
 grados o radianes), ayuda con preguntas frecuentes, reclamos, términos y bienvenida de 3 pasos.
 
-## Inicio rápido
+## 🚀 Inicio rápido
 
 ```bash
 npm install
@@ -77,7 +99,7 @@ Detalle en [`docs/CREDENCIALES.md`](docs/CREDENCIALES.md).
 
 APK de Android: `npx expo prebuild -p android` y `./gradlew assembleRelease` dentro de `android/`.
 
-## Arquitectura
+## 🧱 Arquitectura
 
 ```text
 app/                 pantallas (expo-router, rutas protegidas por sesión)
@@ -91,13 +113,15 @@ assets/images/       ícono, cabeceras, estados vacíos, bienvenida e ilustracio
 
 La regla de la versión Java se mantiene: el modelo (`src/calc/`) no depende de la interfaz y cada cálculo tiene prueba.
 
-## Pruebas
+## ✅ Pruebas
 
 ```bash
-npx tsc --noEmit
-npx expo lint
-npx jest
+npm run typecheck   # tsc --noEmit
+npm run lint        # expo lint
+npm test            # jest
 ```
+
+Resultado medido en la rama `master`: typecheck y lint sin errores, **6 suites y 45 pruebas en verde**.
 
 Las pruebas cubren las operaciones de la versión Java, expresiones, científica, porcentajes, IVA e IT,
 préstamos, ahorro, propinas, margen, monedas, unidades, fechas y feriados, aguinaldo y finiquito, los PDF
@@ -110,6 +134,19 @@ y que los datos de demostración coincidan con lo que calcula la app.
 - [`docs/specs/calculadora_basica.md`](docs/specs/calculadora_basica.md) y [`docs/constitution.md`](docs/constitution.md).
 - [`docs/IMAGENES-CODEX.md`](docs/IMAGENES-CODEX.md): origen y prompts de cada imagen.
 
-## Licencia
+## 🚧 Lo que todavía no existe
 
-Sin licencia definida: todos los derechos reservados por defecto.
+- No hay cotizaciones en línea: los tipos de cambio los escribes tú, con aviso cuando están viejos.
+- Las cuentas son locales del teléfono (SQLite); no hay sincronización ni inicio de sesión en la nube.
+- Aguinaldo y finiquito son cálculos referenciales, no asesoría legal ni contable.
+- No está publicada en Google Play ni App Store; el APK se genera a mano.
+
+## 🤝 Contribuir
+
+Abre un issue o un pull request; antes corre `npm run typecheck`, `npm run lint` y `npm test`. Cada cálculo nuevo lleva su prueba en `src/calc/__tests__/`.
+
+## 📄 Licencia
+
+`package.json` declara licencia MIT; el repositorio no incluye aún un archivo `LICENSE`.
+
+<p align="center"><sub>Hecho en Bolivia con React Native · <a href="https://github.com/Luiss2080">Luiss2080</a></sub></p>
